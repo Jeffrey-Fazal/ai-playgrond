@@ -5,14 +5,14 @@
     "url": "https://creativus-design.com"
   },
   "metadata": {
-    "description": "Marketing skills for AI agents — covering every funnel stage from strategy through acquisition, execution, content, conversion, retention, and revenue ops",
+    "description": "Marketing skills for AI agents — covering every funnel stage from foundation and strategy through acquisition, execution, content, conversion, retention, and revenue ops",
     "version": "1.0.0",
-    "repository": "https://github.com/Creativus-Design/marketing-skills"
+    "repository": "https://github.com/creativus-design/marketing-skills"
   },
   "plugins": [
     {
       "name": "marketing-skills",
-      "description": "68 marketing skills for founders and marketers: product positioning, StoryBrand SB7, Endless Customers, CRO, copywriting, cold email, SEO, AI SEO, paid ads, SMS, ad creative, video, image, co-marketing, churn prevention, pricing, referrals, revenue operations, sales enablement, customer research, site architecture, voice extraction, LinkedIn authority, case studies, testimonials, newsletters, GTM strategy, webinars, lifecycle marketing, data storytelling, plus a deep SEO toolkit (local, e-commerce, international, backlinks, maps, clustering, drift) with 18 SEO sub-agents, and more",
+      "description": "75 marketing skills, 18 SEO sub-agents, ~50 Python helpers, and 8 optional MCP/tool integrations. Covers product marketing, copywriting (fusing StoryBrand SB7 and Endless Customers), CRO, cold email, SEO (audit, local, e-commerce, international, backlinks, maps, clustering, drift), AI SEO, paid ads, SMS, ad creative, video, image, co-marketing, churn prevention, pricing, referrals, revenue operations, sales enablement, customer research, site architecture, voice extraction, LinkedIn authority, case studies, testimonials, newsletters, GTM strategy, webinars, lifecycle marketing, data storytelling, and more.",
       "source": "./"
     }
   ]

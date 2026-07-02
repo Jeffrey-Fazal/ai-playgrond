@@ -1,36 +1,24 @@
-# DataForSEO Extension for Claude SEO
+# DataForSEO Extension
 
 Live SEO data via the [DataForSEO MCP server](https://github.com/dataforseo/mcp-server-typescript). Adds 22 commands across 9 API modules: SERP analysis, keyword research, backlinks, on-page analysis, competitor analysis, content analysis, business listings, AI visibility checking, and LLM mention tracking.
 
 ## Prerequisites
 
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo) installed
 - Node.js 20+
 - [DataForSEO account](https://app.dataforseo.com/register) with API credentials
 
-## Installation
+## Install
 
-### Unix/macOS/Linux
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json` — the DataForSEO tools become available once the marketing-skills plugin is installed and you set the credentials.
 
-```bash
-git clone https://github.com/AgriciDaniel/claude-seo.git
-cd claude-seo
-./extensions/dataforseo/install.sh
+Set the following env vars (in your shell or in `~/.claude/settings.json` under an `env` block):
+
+```
+DATAFORSEO_USERNAME=your-email@example.com
+DATAFORSEO_PASSWORD=your-api-password
 ```
 
-### Windows
-
-```powershell
-git clone https://github.com/AgriciDaniel/claude-seo.git
-cd claude-seo
-.\extensions\dataforseo\install.ps1
-```
-
-The installer will:
-1. Prompt for your DataForSEO username and password
-2. Install the skill and agent files
-3. Configure the MCP server in `~/.claude/settings.json`
-4. Pre-download the `dataforseo-mcp-server` npm package
+Full setup walkthrough: [DATAFORSEO-SETUP.md](docs/DATAFORSEO-SETUP.md).
 
 ## Commands
 
@@ -88,7 +76,7 @@ The installer will:
 
 ## API Modules
 
-All 9 DataForSEO modules are enabled:
+All 9 DataForSEO modules are enabled by default (see the `ENABLED_MODULES` env var in `.claude-plugin/.mcp.json`):
 
 | Module | Purpose | Example Commands |
 |--------|---------|-----------------|
@@ -116,54 +104,41 @@ New accounts include a free trial balance. See [DataForSEO pricing](https://data
 
 ## Field Filtering
 
-The extension includes a custom `field-config.json` that reduces API response sizes by ~75%, keeping only SEO-relevant fields. This saves tokens and speeds up analysis.
+The extension includes a custom `field-config.json` that reduces API response sizes by ~75%, keeping only SEO-relevant fields. This saves tokens and speeds up analysis. The plugin manifest points at this file automatically via `${CLAUDE_PLUGIN_ROOT}/extensions/dataforseo/field-config.json`.
 
-## Integration with Claude SEO
+## Integration with the SEO subsystem
 
-When installed, other Claude SEO skills automatically detect DataForSEO availability and use live data:
+Other SEO skills automatically detect DataForSEO availability and use live data:
 
-- **`/seo audit`**:Uses real SERP, backlink, and on-page data
-- **`/seo technical`**:Uses on-page analysis for real technical data
-- **`/seo content`**:Uses keyword volume, difficulty, and intent data
-- **`/seo geo`**:Uses ChatGPT scraper and LLM mentions for GEO signals
-- **`/seo plan`**:Uses competitor and keyword data for strategy
+- **`/seo audit`** — Uses real SERP, backlink, and on-page data
+- **`/seo technical`** — Uses on-page analysis for real technical data
+- **`/seo content`** — Uses keyword volume, difficulty, and intent data
+- **`/seo geo`** — Uses ChatGPT scraper and LLM mentions for GEO signals
+- **`/seo plan`** — Uses competitor and keyword data for strategy
 
 ## Troubleshooting
 
 ### MCP server not connecting
 
-1. Check credentials: `cat ~/.claude/settings.json | grep DATAFORSEO`
+1. Check credentials: verify `DATAFORSEO_USERNAME` / `DATAFORSEO_PASSWORD` are set in your env or `~/.claude/settings.json`.
 2. Test manually: `npx -y dataforseo-mcp-server`
-3. Re-run installer: `./extensions/dataforseo/install.sh`
+3. Restart Claude Code to reload MCP config.
 
 ### API errors
 
-- **401 Unauthorized**: Check username/password in settings.json
+- **401 Unauthorized**: Check username/password
 - **402 Payment Required**: Add credits at [app.dataforseo.com](https://app.dataforseo.com)
 - **429 Rate Limited**: Wait and retry (DataForSEO has per-second limits)
 
 ### Module not available
 
-If a specific command fails, check that the module is in `ENABLED_MODULES` in your settings.json. All 9 modules should be listed.
+If a specific command fails, check that the module is in `ENABLED_MODULES` in your env or in `.claude-plugin/.mcp.json`. All 9 modules should be listed.
 
 ## Uninstall
 
-### Unix/macOS/Linux
-
-```bash
-./extensions/dataforseo/uninstall.sh
-```
-
-### Windows
-
-```powershell
-.\extensions\dataforseo\uninstall.ps1
-```
-
-This removes the skill, agent, field config, and MCP server entry from settings.json.
+Remove the env vars, or uninstall the plugin via `/plugin`.
 
 ## Links
 
 - [DataForSEO API Docs](https://docs.dataforseo.com/)
 - [DataForSEO MCP Server](https://github.com/dataforseo/mcp-server-typescript)
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo)

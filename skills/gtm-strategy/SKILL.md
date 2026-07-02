@@ -1,7 +1,7 @@
 ---
 user-invocable: true
 name: gtm-strategy
-description: Develops go-to-market strategies for technical products. Covers product-led growth (PLG), sales-led growth (SLG), open-source models, and hybrid approaches. Use when planning acquisition models, designing PLG funnels, building sales motions, or combining bottom-up and top-down strategies.
+description: "Design a long-term go-to-market motion for a technical product. Choose between and combine PLG (product-led growth), SLG (sales-led growth), open-source, and hybrid models. Use when the user says 'design my acquisition model,' 'PLG vs SLG,' 'GTM motion,' 'build my sales motion,' 'bottom-up vs top-down,' 'growth model,' 'open-source strategy,' or asks how to structure an acquisition funnel for a technical product. NOT for planning a specific launch event or feature release — for that, use `launch`."
 metadata:
   author: prashant-sridharan
   version: "1.0"

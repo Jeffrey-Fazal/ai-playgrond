@@ -3,14 +3,22 @@
 Profound (https://tryprofound.com) tracks brand mentions across LLMs as
 a time-series — the complement to SE Ranking's on-demand sampling.
 
-## Install
+## Configure
 
-```bash
-./extensions/profound/install.sh        # Linux / macOS
-.\extensions\profound\install.ps1       # Windows
+Set `PROFOUND_API_KEY` in one of:
+
+- Your shell environment (`export PROFOUND_API_KEY=...`), or
+- Your Claude Code settings (`~/.claude/settings.json`) under an `env` block:
+
+```json
+{
+  "env": {
+    "PROFOUND_API_KEY": "your-key-here"
+  }
+}
 ```
 
-Stores `PROFOUND_API_KEY` in `~/.claude/settings.json` env block, mode 0o600.
+Restart Claude Code.
 
 ## Verify
 
@@ -20,9 +28,7 @@ Stores `PROFOUND_API_KEY` in `~/.claude/settings.json` env block, mode 0o600.
 
 ## Uninstall
 
-```bash
-./extensions/profound/uninstall.sh
-```
+Remove `PROFOUND_API_KEY` from your env or `settings.json`.
 
 ## When to use Profound vs. SE Ranking
 

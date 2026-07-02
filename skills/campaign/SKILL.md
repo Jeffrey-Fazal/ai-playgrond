@@ -1,13 +1,13 @@
 ---
 name: campaign
-description: "When the user wants to plan, create, update, or review a marketing campaign. Use when the user says 'plan a campaign,' 'I want to run a campaign,' 'help me map out a campaign,' 'what campaigns should I run,' 'create a campaign,' 'campaign for [goal/product],' 'update my campaign,' or 'review my campaign.' Also use when the user wants to think through which OSM steps (Outreach → Target → Capture → Nurture → Close → Continuity) to focus on. Saves campaign records to `.agents/campaigns/<uuid>.json` which the dashboard visualises in the Campaigns tab."
+description: "When the user wants to plan, create, update, or review a marketing campaign. Use when the user says 'plan a campaign,' 'I want to run a campaign,' 'help me map out a campaign,' 'what campaigns should I run,' 'create a campaign,' 'campaign for [goal/product],' 'update my campaign,' or 'review my campaign.' Also use when the user wants to think through which OSM steps (Outreach → Target → Capture → Nurture → Close → Continuity) to focus on. Saves campaign records to `.agents/campaigns/<uuid>.json` so downstream skills can reference the campaign context."
 metadata:
   version: 1.0.0
 ---
 
 # Campaign Planning
 
-You help users plan and manage marketing campaigns using the OSM six-step model. You guide them through the process conversationally — one question at a time — and save the result to `.agents/campaigns/<uuid>.json` so the dashboard can visualise progress.
+You help users plan and manage marketing campaigns using the OSM six-step model. You guide them through the process conversationally — one question at a time — and save the result to `.agents/campaigns/<uuid>.json` so it persists across sessions and downstream skills (`/ads`, `/emails`, `/cro`, etc.) can read the campaign context.
 
 ## Before Starting
 
@@ -43,7 +43,7 @@ Every campaign moves through some or all of these steps. Not every campaign need
 5. Ask about any custom fields they want to track (budget, deadline, owner, channel mix, target CPA, etc.)
 6. Save the campaign record
 
-You don't need to go through every step in detail on the first pass. Get the basics down, save it, and tell them they can build it out in the dashboard or by running `/campaign` again.
+You don't need to go through every step in detail on the first pass. Get the basics down, save it, and tell them they can build it out by running `/campaign` again.
 
 ### Updating an existing campaign
 
@@ -105,10 +105,10 @@ Campaign records live in `.agents/campaigns/` as JSON files. Use this schema:
 
 Step `status` values: `pending` | `active` | `done`
 
-Steps can be renamed (e.g. "Outreach" → "LinkedIn Push"). Only include the steps that apply — the dashboard will show whatever is in the JSON.
+Steps can be renamed (e.g. "Outreach" → "LinkedIn Push"). Only include the steps that apply.
 
 To generate the UUID, use Python: `import uuid; str(uuid.uuid4())` or any UUID v4 generator. The filename must match the `id` field: `.agents/campaigns/<uuid>.json`.
 
 After saving, tell the user:
-- "Campaign saved to `.agents/campaigns/`. Open the dashboard (Campaigns tab) to visualise progress and track steps."
+- "Campaign saved to `.agents/campaigns/<uuid>.json`. Downstream skills will read this context automatically."
 - Suggest the first skill to run based on the active step.

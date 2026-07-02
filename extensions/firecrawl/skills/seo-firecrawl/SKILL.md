@@ -5,7 +5,7 @@ description: >
   Use when user says "crawl site", "map site", "full crawl",
   "find all pages", "broken links", "site structure",
   "discover pages", "JS rendering", or needs site-wide analysis.
-user-invokable: true
+user-invocable: true
 argument-hint: "[command] <url>"
 license: MIT
 compatibility: "Requires Firecrawl MCP server"
@@ -17,15 +17,13 @@ metadata:
 
 # Firecrawl Extension for Claude SEO
 
-This skill requires the Firecrawl extension to be installed:
-```bash
-./extensions/firecrawl/install.sh
-```
+**Prerequisites:** A Firecrawl API key (https://firecrawl.dev/app/sign-up). Set `FIRECRAWL_API_KEY` in your environment or Claude Code settings.
+
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json` and loads automatically when Claude Code starts with the plugin installed.
 
 **Check availability:** Before using any Firecrawl tool, verify the MCP server
 is connected by checking if `firecrawl_scrape` or any Firecrawl tool
-is available. If tools are not available, inform the user the extension is not
-installed and provide install instructions.
+is available. If tools are not available, inform the user `FIRECRAWL_API_KEY` is not set — see `extensions/firecrawl/docs/FIRECRAWL-SETUP.md`.
 
 ## Quick Reference
 
@@ -190,7 +188,7 @@ When Firecrawl is available during `/seo audit`:
 
 | Error | Cause | Resolution |
 |-------|-------|-----------|
-| `FIRECRAWL_API_KEY not set` | MCP not configured | Run `./extensions/firecrawl/install.sh` |
+| `FIRECRAWL_API_KEY not set` | MCP not configured | Set `FIRECRAWL_API_KEY` in your environment or Claude Code settings — see `extensions/firecrawl/docs/FIRECRAWL-SETUP.md` |
 | `402 Payment Required` | Credits exhausted | Check usage at firecrawl.dev/app, upgrade plan |
 | `429 Too Many Requests` | Rate limited | Wait 60s, reduce crawl concurrency |
 | `408 Timeout` | Page too slow to render | Increase `timeout`, try without JS rendering |
@@ -199,4 +197,4 @@ When Firecrawl is available during `/seo audit`:
 **Graceful fallback:** If Firecrawl is unavailable, inform the user and suggest:
 1. Use `fetch_page.py` for single-page analysis (no API cost)
 2. Use `WebFetch` tool for basic HTML retrieval
-3. Install Firecrawl: `./extensions/firecrawl/install.sh`
+3. Set `FIRECRAWL_API_KEY` and reload the plugin — see `extensions/firecrawl/docs/FIRECRAWL-SETUP.md`

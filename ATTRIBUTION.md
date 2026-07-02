@@ -16,11 +16,11 @@ licensing status.
 
 | Source | Author | License at import | Contributed |
 |--------|--------|-------------------|-------------|
-| [marketingskills](https://github.com/coreyhaines31/marketingskills) | Corey Haines | none (all rights reserved) | ~40 core skills + methodology (foundation) |
+| [marketingskills](https://github.com/coreyhaines31/marketingskills) | Corey Haines | none (all rights reserved) | ~37 core skills + copywriting references + methodology (foundation) |
 | [ai-marketing-claude-code-skills](https://github.com/BrianRWagner/ai-marketing-claude-code-skills) | Brian R. Wagner | none (all rights reserved) | 10 skills (voice, LinkedIn, case studies, …) |
 | [dotfiles](https://github.com/coolasspuppy/dotfiles) | coolasspuppy / Prashant Sridharan | none (all rights reserved) | 4 skills (gtm, webinar, lifecycle, data-storytelling) |
-| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | AgriciDaniel | **MIT** | 11 `seo-*` skills + 18 agents + scripts + 8 MCP extensions |
-| Creativus Design | Creativus Design | **MIT** | StoryBrand SB7, Endless Customers, story-trust-copy, methodology, dashboard |
+| [claude-seo](https://github.com/AgriciDaniel/claude-seo) | AgriciDaniel | **MIT** | 20 `seo-*` skills + 18 agents + scripts + 8 MCP extensions |
+| Creativus Design | Creativus Design | **MIT** | storybrand, endless-customers, story-trust-copy, campaign, research, methodology |
 
 ---
 
@@ -47,11 +47,10 @@ All skills below originate from this source:
 | co-marketing | `co-marketing/` |
 | cold-email | `cold-email/` |
 | community-marketing | `community-marketing/` |
-| competitor-profiling | `competitor-profiling/` |
-| competitors | `competitors/` |
+| competitors (merged) | `competitors/` — Haines' `competitors` and `competitor-profiling` merged into a single skill covering profile + comparison workflows |
 | content-strategy | `content-strategy/` |
 | copy-editing | `copy-editing/` |
-| copywriting | `copywriting/` |
+| copywriting (references only)| `copywriting/references/copy-frameworks.md`, `copywriting/references/natural-transitions.md` |
 | cro | `cro/` |
 | customer-research | `customer-research/` |
 | directory-submissions | `directory-submissions/` |
@@ -72,7 +71,6 @@ All skills below originate from this source:
 | revops | `revops/` |
 | sales-enablement | `sales-enablement/` |
 | schema | `schema/` |
-| seo-audit | `seo-audit/` |
 | signup | `signup/` |
 | site-architecture | `site-architecture/` |
 | sms | `sms/` |
@@ -124,11 +122,14 @@ All skills below originate from this source:
 - **Repo:** https://github.com/AgriciDaniel/claude-seo
 - **Author:** AgriciDaniel
 - **License at import:** **MIT** — see [`licenses/claude-seo-LICENSE.txt`](licenses/claude-seo-LICENSE.txt) (© 2026 agricidaniel). These files are used under the MIT license, not all-rights-reserved.
-- **Scope:** 11 new SEO sub-skills (the overlapping ones were skipped to keep our own seo-audit / ai-seo / schema / programmatic-seo), plus the full supporting layer: 18 sub-agents (`agents/`), the Python tooling (`scripts/`, `data/`, `schema/`, `pdf/`), and 8 optional tool extensions (`extensions/`).
-- **Note:** The Python layer requires `pip install -r requirements.txt` (+ Playwright) and API keys to actually run. A few agents reference SEO skills we did not import (e.g. `seo-technical`, `seo-schema`); those are self-contained via scripts but may name-reference skills not present here.
+- **Scope:** 19 SEO sub-skills (overlapping ones — `seo-competitor-pages`, `seo-geo`, `seo-image-gen`, `seo-programmatic`, `seo-schema` — were skipped in favor of our own `competitors` / `ai-seo` / `image` / `programmatic-seo` / `schema`), plus the full supporting layer: 18 sub-agents (`agents/`), the Python tooling (`scripts/`, `data/`, `schema/`, `pdf/`), and 8 optional tool extensions (`extensions/`).
+- **Note:** The Python layer requires `pip install -r requirements.txt` (+ Playwright) and API keys to actually run. Several skills (`seo-google`, `seo-dataforseo`, `seo-image-gen`) require MCP extensions to be installed to reach their full capability; they still work as guidance without them.
+- **Mixed licensing inside `seo-flow`:** The `seo-flow` skill wraps the **FLOW framework** (framework text, 41 prompts, and `references/flow-framework.md` / `references/prompts/*`) which is © Daniel Agrici and licensed **CC BY 4.0** — see https://github.com/AgriciDaniel/flow. The wrapper `SKILL.md` is MIT (from claude-seo); the embedded FLOW content requires attribution to Daniel Agrici under CC BY 4.0 terms. Upstream `seo-flow/` does not ship a `LICENSE.txt` for this reason.
 
 | Skill | Source path |
 |-------|-------------|
+| seo | `skills/seo/` |
+| seo-audit | `skills/seo-audit/` |
 | seo-local | `skills/seo-local/` |
 | seo-ecommerce | `skills/seo-ecommerce/` |
 | seo-hreflang | `skills/seo-hreflang/` |
@@ -140,6 +141,13 @@ All skills below originate from this source:
 | seo-sitemap | `skills/seo-sitemap/` |
 | seo-content-brief | `skills/seo-content-brief/` |
 | seo-images | `skills/seo-images/` |
+| seo-content | `skills/seo-content/` |
+| seo-technical | `skills/seo-technical/` |
+| seo-page | `skills/seo-page/` |
+| seo-google | `skills/seo-google/` |
+| seo-dataforseo | `skills/seo-dataforseo/` |
+| seo-flow | `skills/seo-flow/` |
+| seo-plan | `skills/seo-plan/` |
 
 Also imported: `agents/` (18 SEO sub-agents), `scripts/` (50 Python helpers), `data/`, `schema/`, `pdf/`, `extensions/` (8 integrations), `requirements.txt`.
 
@@ -153,10 +161,14 @@ repository's MIT license:
 
 | Skill | Notes |
 |-------|-------|
-| storybrand-sb7 | Brand narrative using Donald Miller's SB7 BrandScript framework |
-| endless-customers | Content + sales trust system (Big 5, video library, assignment selling) |
-| story-trust-copy | Fuses StoryBrand SB7 + Endless Customers into a conversion-copy workflow |
+| copywriting | Fuses StoryBrand SB7 (Donald Miller) with Endless Customers Four Pillars + Big 5 (Marcus Sheridan, IMPACT). Tactical references (`references/copy-frameworks.md`, `references/natural-transitions.md`) are adapted from Corey Haines' `marketingskills`. Full SB7 and Endless Customers deep-dive guides live in `references/`. |
+| campaign | OSM six-step campaign planner (Outreach → Target → Capture → Nurture → Close → Continuity) |
+| research | Market, competitor, and customer research skill built around the OSM Circuit Model |
+
+### Marketing tools registry (`tools/`)
+
+The `tools/` directory — `REGISTRY.md`, 88 integration guides in `tools/integrations/`, ~65 CLI wrappers in `tools/clis/`, and the Composio catalogue in `tools/composio/` — was authored by Creativus Design (originally in an internal marketing-tools index) and is covered by this repository's MIT license. Individual third-party services referenced in the guides (e.g. HubSpot, Stripe, SendGrid) are trademarks of their respective owners; this repository does not vendor their code.
 
 ---
 
-The MIT license in this repo applies only to the skills authored by Creativus Design.
+The MIT license in this repo applies only to the content authored by Creativus Design (skills listed above + `tools/`).

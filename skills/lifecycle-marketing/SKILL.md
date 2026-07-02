@@ -1,7 +1,7 @@
 ---
 user-invocable: true
 name: lifecycle-marketing
-description: Designs lifecycle marketing programs for technical products across email, in-app, and social channels. Covers behavioral triggers, sequence design, upsell/retention/onboarding frameworks, developer audience optimization, personalization, and measurement. Use when building automated email sequences, designing upsell campaigns, planning onboarding flows, creating re-engagement programs, or optimizing lifecycle touchpoints for developer and technical audiences.
+description: "Design the full multi-stage lifecycle marketing program for technical / developer products — signup → activation → habit → expansion → advocacy. Covers behavioral triggers, cross-channel sequence design (email + in-app + social), upsell / retention / re-engagement mechanics, developer audience specifics, personalization, and measurement. Use when the user says 'lifecycle marketing,' 'lifecycle program,' 'retention journey,' 'expansion sequence,' 'developer lifecycle,' 're-engagement program,' 'upsell campaign,' or wants to think end-to-end across the customer lifecycle. For only the first 7–30 days of post-signup activation, use `onboarding` instead."
 metadata:
   author: prashant-sridharan
   version: "1.0"

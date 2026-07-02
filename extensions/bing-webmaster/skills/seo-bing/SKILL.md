@@ -3,7 +3,7 @@ name: seo-bing
 description: Bing Webmaster Tools + IndexNow extension. Microsoft Copilot citations are fed by the Bing index; this skill makes Bing visibility, link data, and IndexNow URL submission first-class.
 metadata:
   version: "2.0.0"
-compatibility: "Requires BING_WEBMASTER_API_KEY and (optionally) INDEXNOW_KEY in ~/.claude/settings.json env. Run extensions/bing-webmaster/install.sh to configure."
+compatibility: "Requires BING_WEBMASTER_API_KEY and (optionally) INDEXNOW_KEY in your environment or Claude Code settings. See extensions/bing-webmaster/docs/BING-WEBMASTER-SETUP.md."
 ---
 
 # seo-bing
@@ -15,10 +15,9 @@ specifically for **Bing/Yandex/Seznam/Naver indexing** and
 
 ## Prerequisites
 
-- Run `extensions/bing-webmaster/install.sh` or `install.ps1`.
-- A Bing Webmaster Tools API key.
-- Optional: an IndexNow host key (32+ chars) published at the URL
-  declared as `INDEXNOW_KEY_LOCATION`.
+- A Bing Webmaster Tools API key. Set `BING_WEBMASTER_API_KEY` in your environment or Claude Code settings.
+- Optional: an IndexNow host key (32+ chars) published at the URL declared as `INDEXNOW_KEY_LOCATION`.
+- See `extensions/bing-webmaster/docs/BING-WEBMASTER-SETUP.md` for details.
 
 ## Routing
 

@@ -1,26 +1,28 @@
 # Ahrefs extension setup
 
-Wires the official [`@ahrefs/mcp`](https://www.npmjs.com/package/@ahrefs/mcp)
-server into your Claude Code session so the `seo-ahrefs` skill can call
-live Ahrefs data.
+Wires the official [`@ahrefs/mcp`](https://www.npmjs.com/package/@ahrefs/mcp) server into your Claude Code session so the `seo-ahrefs` skill can call live Ahrefs data.
 
-## Install
+## Prerequisites
 
-```bash
-./extensions/ahrefs/install.sh        # Linux / macOS
-.\extensions\ahrefs\install.ps1       # Windows PowerShell
+- Node 18+ on `$PATH` (npx runs the MCP server on demand).
+- An Ahrefs API token — get one at https://ahrefs.com/api.
+
+## Configure
+
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json`. To activate it, set `AHREFS_API_TOKEN` in one of:
+
+- Your shell environment (`export AHREFS_API_TOKEN=...` on Linux/macOS, `setx AHREFS_API_TOKEN ...` on Windows), or
+- Your Claude Code settings (`~/.claude/settings.json`) under an `env` block:
+
+```json
+{
+  "env": {
+    "AHREFS_API_TOKEN": "your-token-here"
+  }
+}
 ```
 
-The installer:
-
-1. Verifies Python 3 + Node 18+ are on `$PATH`.
-2. Prompts for your Ahrefs API token (input is hidden).
-3. Pre-warms the `@ahrefs/mcp` npm package via `npx --yes` so the first
-   MCP call doesn't spend 10+ seconds downloading.
-4. Copies `skills/seo-ahrefs/SKILL.md` into `~/.claude/skills/seo-ahrefs/`.
-5. Atomically writes `mcpServers.ahrefs` into `~/.claude/settings.json`
-   with your token in the `env` block. The settings file is `chmod 0o600`
-   after the merge (same hardening as the OAuth token).
+Restart Claude Code. The `@ahrefs/mcp` package will be fetched via `npx` on first use.
 
 ## Verify
 
@@ -30,37 +32,24 @@ Open a new Claude Code session and ask:
 /seo ahrefs metrics https://example.com
 ```
 
-If you see "Ahrefs MCP not connected", the npm package is not yet cached.
-Re-run the installer to pre-warm or run `npx --yes --package=@ahrefs/mcp ahrefs-mcp --help` manually.
+If you see "Ahrefs MCP not connected", either `AHREFS_API_TOKEN` isn't set or the npm cache is empty. Pre-warm the cache manually:
+
+```bash
+npx --yes --package=@ahrefs/mcp ahrefs-mcp --help
+```
 
 ## Rotate token
 
-```bash
-./extensions/ahrefs/install.sh   # re-runs the prompt; overwrites the env entry
-```
-
-The Python merge script is idempotent — re-running only replaces the
-`mcpServers.ahrefs.env.AHREFS_API_TOKEN` value, leaving the rest of
-`settings.json` intact.
-
-## Uninstall
-
-```bash
-./extensions/ahrefs/uninstall.sh    # removes the skill + clears the MCP entry
-```
+Update `AHREFS_API_TOKEN` in your environment or `settings.json` and restart Claude Code.
 
 ## Cost model
 
-Ahrefs charges per "unit". A unit covers most read endpoints (domain
-metrics, backlink data) at 1 unit each; bulk endpoints cost more. The
-`scripts/dataforseo_costs.py` cost tracker shipped with claude-seo
-generalises across vendors — see `references/cost-guardrails.md` in
-the orchestrator skill for how to wire Ahrefs accounting.
+Ahrefs charges per "unit". A unit covers most read endpoints (domain metrics, backlink data) at 1 unit each; bulk endpoints cost more. The `scripts/dataforseo_costs.py` cost tracker in this plugin generalises across vendors — see `references/cost-guardrails.md` in the `seo` skill for how to wire Ahrefs accounting.
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `Error: AHREFS_API_TOKEN is empty` | Installer didn't capture input | Re-run installer; type token at the prompt, then press Enter |
-| `npx: package not found` | Offline run / fresh machine | Run with internet on; the installer pre-warms but the cache needs network |
-| 401 from any `/seo ahrefs *` command | Token revoked / expired | Generate a new token at https://ahrefs.com/api and re-run the installer |
+| `Error: AHREFS_API_TOKEN is empty` | Env var not set | Set `AHREFS_API_TOKEN` in your environment or `~/.claude/settings.json` and restart Claude Code |
+| `npx: package not found` | Offline run / fresh machine | Run with internet on to pre-warm the npm cache |
+| 401 from any `/seo ahrefs *` command | Token revoked / expired | Generate a new token at https://ahrefs.com/api and update the env var |

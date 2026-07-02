@@ -11,21 +11,17 @@
 3. A unified `seo-bing` skill that routes the right command at the
    right script.
 
-## Install
+## Configure
 
-```bash
-./extensions/bing-webmaster/install.sh
-.\extensions\bing-webmaster\install.ps1
-```
+Set the following env vars in your shell or in `~/.claude/settings.json` (under an `env` block):
 
-You'll be prompted for:
+- **`BING_WEBMASTER_API_KEY`** — required. Get one at https://www.bing.com/webmasters/api
+- **`INDEXNOW_KEY`** — optional. Any random 32+ char string. Only needed if you want IndexNow URL submission.
+- **`INDEXNOW_KEY_LOCATION`** — optional. The URL where you serve the key file (see below).
 
-- Bing Webmaster Tools API key (https://www.bing.com/webmasters/api)
-- IndexNow host key (any random 32+ char string)
-- IndexNow keyLocation URL (must serve the key file at that URL)
+Set only the vars you need. If `INDEXNOW_KEY` is missing, IndexNow tools are inactive but Bing tools still work.
 
-Both groups can be left blank if you only want one. The installer
-writes only the env vars you provide.
+Restart Claude Code after setting env vars.
 
 ## IndexNow setup checklist
 
@@ -48,6 +44,4 @@ new content launches this is a meaningful indexing speed win.
 
 ## Uninstall
 
-```bash
-./extensions/bing-webmaster/uninstall.sh
-```
+Remove the env vars from your shell / `settings.json`, or uninstall the plugin via `/plugin`.

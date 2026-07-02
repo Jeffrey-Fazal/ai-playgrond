@@ -2,7 +2,7 @@
 name: seo-image-gen
 description: "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. Powered by Gemini via nanobanana-mcp. Requires banana extension installed. Use when user says \"generate image\", \"OG image\", \"social preview\", \"hero image\", \"blog image\", \"product photo\", \"infographic\", \"seo image\", \"create visual\", \"image-gen\", \"favicon\", \"schema image\", \"pinterest pin\", \"generate visual\", \"banner\", or \"thumbnail\"."
 argument-hint: "[og|hero|product|infographic|custom|batch] <description>"
-user-invokable: true
+user-invocable: true
 license: MIT
 compatibility: "Requires nanobanana MCP server"
 metadata:
@@ -28,15 +28,14 @@ This skill has two components with distinct roles:
 
 ## Prerequisites
 
-This skill requires the banana extension to be installed:
-```bash
-./extensions/banana/install.sh
-```
+- A Google AI Studio API key (https://aistudio.google.com/apikey). Set `GOOGLE_AI_API_KEY` in your environment or Claude Code settings.
+- Node 18+ on `$PATH` for the MCP server (npx runs `@ycse/nanobanana-mcp`).
+
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json` and loads automatically when Claude Code starts with the plugin installed.
 
 **Check availability:** Before using any image generation tool, verify the MCP server
 is connected by checking if `gemini_generate_image` or `set_aspect_ratio` tools are
-available. If tools are not available, inform the user the extension is not installed
-and provide install instructions.
+available. If tools are not available, inform the user `GOOGLE_AI_API_KEY` is not set — see `extensions/banana/docs/BANANA-SETUP.md`.
 
 ## Quick Reference
 
@@ -142,12 +141,12 @@ Approximate costs (gemini-3.1-flash):
 
 | Error | Resolution |
 |-------|-----------|
-| MCP not configured | Run `./extensions/banana/install.sh` |
+| MCP not configured | Set `GOOGLE_AI_API_KEY` in your environment or Claude Code settings — see `extensions/banana/docs/BANANA-SETUP.md` |
 | API key invalid | New key at https://aistudio.google.com/apikey |
 | Rate limited (429) | Wait 60s, retry. Free tier: ~10 RPM / ~500 RPD |
 | `IMAGE_SAFETY` | Rephrase prompt - see `references/prompt-engineering.md` Safety section |
 | MCP unavailable | Fall back: `python3 scripts/generate.py --prompt "..." --aspect-ratio "16:9"` |
-| Extension not installed | Show install instructions: `./extensions/banana/install.sh` |
+| Extension not installed | Point user to `extensions/banana/docs/BANANA-SETUP.md` |
 
 ## Cross-Skill Integration
 

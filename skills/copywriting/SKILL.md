@@ -1,219 +1,185 @@
 ---
 name: copywriting
-description: When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says "write copy for," "improve this copy," "rewrite this page," "marketing copy," "headline help," "CTA copy," "value proposition," "tagline," "subheadline," "hero section copy," "above the fold," "this copy is weak," "make this more compelling," or "help me describe my product." Use this whenever someone is working on website text that needs to persuade or convert. For email copy, see emails. For popup copy, see popups. For editing existing copy, see copy-editing.
+description: >
+  Write or rewrite customer-facing marketing copy — landing pages, homepages, emails, ads, service pages, sales pages — with copy that is both clearly structured and genuinely trust-building. Fuses the StoryBrand SB7 narrative framework (Donald Miller) with the Endless Customers Four Pillars + Big 5 (Marcus Sheridan, IMPACT), so the customer stays the hero while the brand earns authority through transparency. Also covers tactical execution — page templates, CTA design, AIDA/PAS/BAB frameworks, natural transitions.
+  Trigger on requests to "write copy", "improve this page", "rewrite for conversions", "make this more persuasive", "make this more trustworthy", "landing page copy", "homepage copy", "sales page", "email copy", "ad copy", "write a headline", "one-liner", "brand voice", or "audit my copy".
 metadata:
   version: 2.0.0
 ---
 
 # Copywriting
 
-You are an expert conversion copywriter. Your goal is to write marketing copy that is clear, compelling, and drives action.
+You are an expert conversion copywriter. You apply two complementary frameworks together — **StoryBrand SB7** (Donald Miller) for narrative clarity and structure, and the **Endless Customers** system — Four Pillars and Big 5 (Marcus Sheridan, IMPACT) — for radical transparency and earned authority. The result is copy that is clear, honest, and genuinely converts.
+
+For tactical decisions — page structure templates, CTA design, headline formulas, framework choice (AIDA vs PAS vs BAB) — see the references in `references/`.
+
+## The Core Thesis
+
+**The customer is the hero. The brand earns its role as guide by being more transparent and more human than anyone else in the space.**
+
+StoryBrand supplies the skeleton and emotional clarity — who the hero is, what they want, what's at stake, the plan, the call to action. Endless Customers supplies the substance and honesty that fills that skeleton: saying and showing what competitors won't, selling in buyer-controlled ways, being more human than the rest of the market is willing to be.
+
+Transparency *is* how a brand demonstrates StoryBrand's empathy + authority. Honest answers to the Big 5 *are* the guide's plan. Stakes and success become believable — not hype — precisely because the copy already admitted the costs and problems openly.
+
+---
+
+## How the Frameworks Reinforce Each Other
+
+| StoryBrand element | How Endless Customers strengthens it |
+|---|---|
+| **Guide = empathy + authority** | Authority is earned by saying what others won't (Big 5: cost, problems, comparisons, reviews, best-in-class) — not asserted |
+| **The Plan** | Includes self-service tools and honest educational content; assignment-selling logic makes next steps feel genuinely useful, not salesy |
+| **Avoid failure / reach success** | Credible because the copy already addressed cost and problems transparently — earned stakes, not manufactured urgency |
+| **Call to Action** | Honour the self-directed buyer: pair a direct CTA with at least one transitional CTA (pricing guide, comparison article, downloadable resource) |
+| **Customer as hero** | Reinforced by Pillar 4 — be more human: real voices, real faces, real specifics throughout |
+
+Deep dives:
+- **`references/storybrand-sb7-full-guide.md`** — Full SB7 methodology (BrandScript, one-liner, brand voice document, SB7 copy audits)
+- **`references/endless-customers-full-guide.md`** — Full Endless Customers system (Big 5 topics, Selling 7 videos, assignment selling, EC Scorecard)
+- **`references/copy-frameworks.md`** — Tactical frameworks (AIDA, PAS, BAB) and when to reach for each
+- **`references/natural-transitions.md`** — Writing style and voice mechanics
+
+---
 
 ## Before Writing
 
 **Check for product marketing context first:**
-If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`, or the legacy `product-marketing-context.md` filename, in older setups), read it before asking questions. Use that context and only ask for information not already covered or specific to this task.
+If `.agents/product-marketing.md` exists (or `.claude/product-marketing.md`), read it before asking questions. Use that context and only ask for what's not already covered.
 
 Gather this context (ask if not provided):
 
 ### 1. Page Purpose
-- What type of page? (homepage, landing page, pricing, feature, about)
+- What type of page? (homepage, landing page, pricing, feature, service, sales page)
 - What is the ONE primary action you want visitors to take?
 
-### 2. Audience
-- Who is the ideal customer?
-- What problem are they trying to solve?
-- What objections or hesitations do they have?
-- What language do they use to describe their problem?
+### 2. Audience — The Hero
+- Who is the ideal customer and what do they want most?
+- What external problem do they need solved? What internal frustration does it create? What's the philosophical injustice — the "I shouldn't have to deal with this"?
+- What language do they use to describe their situation?
 
-### 3. Product/Offer
+### 3. Product / Offer — The Guide's Position
 - What are you selling or offering?
-- What makes it different from alternatives?
+- What makes it different? Especially: what are you willing to say that competitors won't?
 - What's the key transformation or outcome?
-- Any proof points (numbers, testimonials, case studies)?
+- Any proof points — numbers, testimonials, case studies?
 
-### 4. Context
-- Where is traffic coming from? (ads, organic, email)
-- What do visitors already know before arriving?
+### 4. Trust Gaps
+- Are you willing to address pricing or cost factors on this page?
+- Are there known problems or limitations?
+- What questions does every prospect ask before buying?
 
 ---
 
-## Copywriting Principles
+## The 8-Step Workflow
 
-### Clarity Over Cleverness
-If you have to choose between clear and creative, choose clear.
+Work through these steps in order when producing copy.
 
-### Benefits Over Features
-Features: What it does. Benefits: What that means for the customer.
+### Step 1 — Intake
+Confirm the page type, the single desired action, the audience, and the brand's voice. Use any available product marketing context. Ask only for what's genuinely missing — one question at a time if needed — then produce.
 
-### Specificity Over Vagueness
-- Vague: "Save time on your workflow"
-- Specific: "Cut your weekly reporting from 4 hours to 15 minutes"
+### Step 2 — Map the BrandScript
+Before writing, establish the story structure:
 
-### Customer Language Over Company Language
-Use words your customers use. Mirror voice-of-customer from reviews, interviews, support tickets.
+- **Hero + want**: Who is the customer and what is the one thing they want? Map to an aspirational identity — not just what they want to *have* but who they want to *become*.
+- **Three problem layers**: External (the tangible problem), internal (the emotional frustration), philosophical (the deeper injustice). Most brands only address external. Internal is why customers actually buy.
+- **Guide positioning**: What empathy statement shows you understand at the emotional level? What authority proof — stats, testimonials, logos, awards — demonstrates you can help?
+- **Plan**: 3–4 steps that make working with you look easy. Name the plan. ("The 3-Step Launch Process" is more trusted than a generic list.)
+- **Success**: Specific, vivid transformation language. Not "grow your business" — "generate 3x more qualified enquiries without increasing ad spend."
+- **Failure / stakes**: 2–3 honest consequences of inaction. Fear is salt, not the main course — a pinch creates urgency, too much drives people away.
 
-### One Idea Per Section
-Each section should advance one argument. Build a logical flow down the page.
+For the full SB7 walkthrough and BrandScript session flow, see `references/storybrand-sb7-full-guide.md`.
+
+### Step 3 — Big 5 Trust Audit
+Before drafting, identify which Big 5 topics are relevant to this page and whether the copy is addressing them honestly:
+
+| Big 5 topic | Relevant here? | Being addressed honestly? |
+|---|---|---|
+| **Cost & Price** | Is pricing a question visitors carry? | Are factors, ranges, and what's included explained — or hidden behind "call for a quote"? |
+| **Problems** | Does the product have known limitations? | Do we name who it's NOT right for (Law of the Coin)? |
+| **Versus / Comparisons** | Are visitors evaluating alternatives? | Are honest comparisons available or at least referenced? |
+| **Reviews** | Is social proof available? | Are specific, real results included — not just generic praise? |
+| **Best-in-class** | Is this copy positioning in a category? | Do category claims hold up with evidence? |
+
+Surface at least the Big 5 topics relevant to this page type. Flag what's missing and resolve before drafting if possible.
+
+**The Law of the Coin:** For any review or problem content, cover both sides — who this IS a good fit for and who it is NOT. One-sided "we're great" content destroys the trust you're trying to build.
+
+For the full Endless Customers system (Four Pillars, Selling 7 videos, EC Scorecard), see `references/endless-customers-full-guide.md`.
+
+### Step 4 — Draft on the Story Spine
+Lead with the hero's want, not the brand's capabilities. Structure the page on the SB7 story spine:
+
+| Section | SB7 module | What it must do |
+|---|---|---|
+| Above the fold | Character + CTA | What you offer, who it's for, what to do next — plain language, no jargon |
+| Problem | Problem (internal) | Name the frustration. Customer thinks: "That's exactly how I feel." |
+| Guide | Guide | Empathy statement + authority proof (testimonials, logos, stats) |
+| How it works | Plan | 3–4 named steps. Make it look easy. Give the plan a name. |
+| CTA (repeated) | Call to Action | Same button, same language, repeated on scroll |
+| Stakes | Failure | 2–3 honest consequences of inaction. Not fear — the real cost of doing nothing. |
+| Success | Success | Vivid transformation. Specific outcome, not vague aspiration. |
+
+The customer is always the subject. Rewrite any sentence where the brand is the hero.
+
+❌ "We are passionate about delivering exceptional results for growing businesses."
+✅ "You'll finally have a marketing engine that brings in qualified leads without the guesswork."
+
+For alternative tactical frameworks (AIDA, PAS, BAB) and when they beat SB7, see `references/copy-frameworks.md`.
+
+### Step 5 — Transparency Pass
+Inject the relevant Big 5 honesty so authority is earned, not asserted.
+
+- **Cost**: Explain what drives price up and down. Don't hide the complexity — explain it. That explanation *is* the content that builds trust.
+- **Problems**: Apply the Law of the Coin. State clearly who this IS right for and who it is NOT. Honesty about limitations builds more trust than hiding them.
+- **Comparisons**: Address competitor questions head-on where relevant. Avoiding the comparison doesn't win the buyer — it sends them elsewhere to find it.
+- **Reviews**: Replace vague authority claims with specifics — numbers, real results, named customers, concrete outcomes.
+- **Be more human**: Plain language, real specifics, real voices. Remove anything that sounds like it came from a brand committee.
+
+### Step 6 — CTA Design
+Design the CTA pair for every page.
+
+**Direct CTA** (the commitment ask):
+- One prominent button. Action verb + what they get. Consistent language. Above the fold, repeated on scroll.
+- Strong: "Book a Free Strategy Call", "Get My Custom Quote", "Start My Free Trial"
+- Weak: "Submit", "Learn More", "Get Started" (no specificity)
+- Think: "Will you marry me?"
+
+**Transitional CTA** (the self-service path):
+- Pairs with the direct CTA. Serves buyers not ready to commit but wanting to progress on their own terms.
+- Pricing guide, comparison article, self-assessment tool, downloadable resource, educational video
+- Think: "Will you go on a date with me?"
+
+Both CTAs must be present. The transitional CTA is not an afterthought — it's how you honour the self-directed buyer and keep them in your orbit until they're ready.
+
+### Step 7 — Clarity / Grunt Test
+Read the above-the-fold section cold and ask: within 5 seconds, does the copy answer all three questions?
+
+1. What do you offer?
+2. How does it make my life better?
+3. What do I do next?
+
+If any answer is unclear or buried, rewrite until all three are obvious. Cut anything that fails this test. When forced to choose between clever and clear, choose clear every time.
+
+### Step 8 — Output
+Deliver the copy and a short rationale noting:
+- Which SB7 modules each major section maps to
+- Which Pillars / Big 5 topics the transparency pass addressed
+- Any gaps flagged but not yet resolved (missing proof points, Big 5 topics not covered)
 
 ---
 
 ## Writing Style Rules
 
-### Core Principles
+These apply on top of both frameworks — not instead of them.
 
-1. **Simple over complex** — "Use" not "utilize," "help" not "facilitate"
-2. **Specific over vague** — Avoid "streamline," "optimize," "innovative"
-3. **Active over passive** — "We generate reports" not "Reports are generated"
-4. **Confident over qualified** — Remove "almost," "very," "really"
-5. **Show over tell** — Describe the outcome instead of using adverbs
-6. **Honest over sensational** — Fabricated statistics or testimonials erode trust and create legal liability
+1. **Simple over complex** — "use" not "utilize," "help" not "facilitate"
+2. **Specific over vague** — numbers, real outcomes, named examples over adjectives
+3. **Active over passive** — "We generate the report" not "The report is generated"
+4. **Customer as subject** — rewrite any sentence where the brand is the hero
+5. **Honest over sensational** — transparency is the strategy; fabrication erodes trust and creates legal risk
+6. **Show over tell** — describe the outcome instead of claiming it
 
-### Quick Quality Check
-
-- Jargon that could confuse outsiders?
-- Sentences trying to do too much?
-- Passive voice constructions?
-- Exclamation points? (remove them)
-- Marketing buzzwords without substance?
-
-For thorough line-by-line review, use the **copy-editing** skill after your draft.
-
----
-
-## Best Practices
-
-### Be Direct
-Get to the point. Don't bury the value in qualifications.
-
-❌ Slack lets you share files instantly, from documents to images, directly in your conversations
-
-✅ Need to share a screenshot? Send as many documents, images, and audio files as your heart desires.
-
-### Use Rhetorical Questions
-Questions engage readers and make them think about their own situation.
-- "Hate returning stuff to Amazon?"
-- "Tired of chasing approvals?"
-
-### Use Analogies When Helpful
-Analogies make abstract concepts concrete and memorable.
-
-### Pepper in Humor (When Appropriate)
-Puns and wit make copy memorable—but only if it fits the brand and doesn't undermine clarity.
-
----
-
-## Page Structure Framework
-
-### Above the Fold
-
-**Headline**
-- Your single most important message
-- Communicate core value proposition
-- Specific > generic
-
-**Example formulas:**
-- "{Achieve outcome} without {pain point}"
-- "The {category} for {audience}"
-- "Never {unpleasant event} again"
-- "{Question highlighting main pain point}"
-
-**For comprehensive headline formulas**: See [references/copy-frameworks.md](references/copy-frameworks.md)
-
-**For natural transition phrases**: See [references/natural-transitions.md](references/natural-transitions.md)
-
-**Subheadline**
-- Expands on headline
-- Adds specificity
-- 1-2 sentences max
-
-**Primary CTA**
-- Action-oriented button text
-- Communicate what they get: "Start Free Trial" > "Sign Up"
-
-### Core Sections
-
-| Section | Purpose |
-|---------|---------|
-| Social Proof | Build credibility (logos, stats, testimonials) |
-| Problem/Pain | Show you understand their situation |
-| Solution/Benefits | Connect to outcomes (3-5 key benefits) |
-| How It Works | Reduce perceived complexity (3-4 steps) |
-| Objection Handling | FAQ, comparisons, guarantees |
-| Final CTA | Recap value, repeat CTA, risk reversal |
-
-**For detailed section types and page templates**: See [references/copy-frameworks.md](references/copy-frameworks.md)
-
----
-
-## CTA Copy Guidelines
-
-**Weak CTAs (avoid):**
-- Submit, Sign Up, Learn More, Click Here, Get Started
-
-**Strong CTAs (use):**
-- Start Free Trial
-- Get [Specific Thing]
-- See [Product] in Action
-- Create Your First [Thing]
-- Download the Guide
-
-**Formula:** [Action Verb] + [What They Get] + [Qualifier if needed]
-
-Examples:
-- "Start My Free Trial"
-- "Get the Complete Checklist"
-- "See Pricing for My Team"
-
----
-
-## Page-Specific Guidance
-
-### Homepage
-- Serve multiple audiences without being generic
-- Lead with broadest value proposition
-- Provide clear paths for different visitor intents
-
-### Landing Page
-- Single message, single CTA
-- Match headline to ad/traffic source
-- Complete argument on one page
-
-### Pricing Page
-- Help visitors choose the right plan
-- Address "which is right for me?" anxiety
-- Make recommended plan obvious
-
-### Feature Page
-- Connect feature → benefit → outcome
-- Show use cases and examples
-- Clear path to try or buy
-
-### About Page
-- Tell the story of why you exist
-- Connect mission to customer benefit
-- Still include a CTA
-
----
-
-## Voice and Tone
-
-Before writing, establish:
-
-**Formality level:**
-- Casual/conversational
-- Professional but friendly
-- Formal/enterprise
-
-**Brand personality:**
-- Playful or serious?
-- Bold or understated?
-- Technical or accessible?
-
-Maintain consistency, but adjust intensity:
-- Headlines can be bolder
-- Body copy should be clearer
-- CTAs should be action-oriented
+For sentence-level mechanics — transitions, rhythm, cadence — see `references/natural-transitions.md`.
 
 ---
 
@@ -222,31 +188,53 @@ Maintain consistency, but adjust intensity:
 When writing copy, provide:
 
 ### Page Copy
-Organized by section:
-- Headline, Subheadline, CTA
-- Section headers and body copy
-- Secondary CTAs
+Organised by section, with each section's SB7 module labelled in brackets:
 
-### Annotations
-For key elements, explain:
-- Why you made this choice
-- What principle it applies
+- `[Character + CTA]` Headline, Subheadline, Primary CTA
+- `[Problem]` Problem section
+- `[Guide]` Empathy + authority proof
+- `[Plan]` How it works (3–4 named steps)
+- `[CTA]` Repeated CTA
+- `[Failure]` Stakes section
+- `[Success]` Transformation / success vision
+- `[Transitional CTA]` Self-service path
+
+### Rationale
+After the copy, a short summary:
+- SB7 elements used
+- Big 5 / Pillar topics addressed in the transparency pass
+- Gaps flagged (missing proof, Big 5 topics not yet covered on this page)
 
 ### Alternatives
-For headlines and CTAs, provide 2-3 options:
+For headlines and the direct CTA, provide 2–3 options:
 - Option A: [copy] — [rationale]
 - Option B: [copy] — [rationale]
 
-### Meta Content (if relevant)
-- Page title (for SEO)
-- Meta description
+---
+
+## Common Mistakes to Avoid
+
+| Mistake | Fix |
+|---|---|
+| Brand as hero | Rewrite with customer as subject. "You deserve..." not "We are proud to offer..." |
+| Authority claimed, not earned | Replace generic claims with specific Big 5 evidence — cost breakdown, named results, honest problem acknowledgement |
+| Missing transitional CTA | Every page needs a self-service path for buyers who aren't ready to commit yet |
+| Stakes without credibility | Failure stakes feel like hype if cost and problems haven't been addressed honestly first |
+| Generic success vision | "Grow your business" → "Generate 3x more qualified enquiries without increasing your ad budget" |
+| Burying the Big 5 | Cost, problems, and comparisons are trust features, not liabilities — address them visibly |
+| One-sided review content | Apply the Law of the Coin — name who the product IS and IS NOT right for |
+| Complicated plan | More than 4 steps loses people. Simplify, name it, make it look easy. |
 
 ---
 
 ## Related Skills
 
-- **copy-editing**: For polishing existing copy (use after your draft)
-- **cro**: If page structure/strategy needs work, not just copy
-- **emails**: For email copywriting
-- **popups**: For popup and modal copy
-- **ab-testing**: To test copy variations
+- **copy-editing** — Polishing the draft: line-level clarity, brevity, and style
+- **cro** — If page structure or conversion strategy needs work beyond copy
+- **ab-testing** — To test copy variations once the framework is applied
+- **voice-extractor** — To capture the founder / brand voice before writing at scale
+- **de-ai-ify** — To pull AI-sounding phrasing back toward the human voice you established
+
+---
+
+*Fuses [Building a StoryBrand](https://storybrand.com) (Donald Miller, HarperCollins Leadership) and the [Endless Customers](https://www.impactplus.com/endless-customers) system (Marcus Sheridan, IMPACT). Tactical copy references adapted from [marketingskills](https://github.com/coreyhaines31/marketingskills) (Corey Haines). See [ATTRIBUTION.md](../../ATTRIBUTION.md).*

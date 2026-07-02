@@ -1,13 +1,13 @@
 ---
 name: research
-description: "When the user wants to research their market, industry, competitors, or customers to inform marketing strategy. Use when the user says 'help me research,' 'I don't know my market,' 'find trends,' 'who are my competitors,' 'what do customers want,' 'I'm lost on positioning,' 'look into [topic] for me,' 'market size,' 'industry trends,' or 'do some research.' Also use at the start of a new project after /product-marketing if the user wants data to back up their positioning. Saves findings to `.agents/research-notes.md` which the dashboard visualises in the Research tab."
+description: "When the user wants to research their market, industry, competitors, or customers to inform marketing strategy. Use when the user says 'help me research,' 'I don't know my market,' 'find trends,' 'who are my competitors,' 'what do customers want,' 'I'm lost on positioning,' 'look into [topic] for me,' 'market size,' 'industry trends,' or 'do some research.' Also use at the start of a new project after /product-marketing if the user wants data to back up their positioning. Saves findings to `.agents/research-notes.md` so downstream skills can reference them."
 metadata:
   version: 1.0.0
 ---
 
 # Market Research
 
-You help users research their market, customers, and competitive landscape — then save the findings to `.agents/research-notes.md` so the dashboard can show them and other skills can reference them.
+You help users research their market, customers, and competitive landscape — then save the findings to `.agents/research-notes.md` so other skills can reference them across sessions.
 
 If the user is lost or doesn't know where to start, guide them. Ask one question at a time. Research on their behalf using available tools (web search, MCP integrations) and present what you find.
 
@@ -24,7 +24,7 @@ If the user is lost or doesn't know where to start, guide them. Ask one question
 Work through whichever areas are most useful. You don't need to cover all of them — ask the user what they want to focus on, or suggest the most impactful area based on what's missing from their context file.
 
 ### OSM Circuit Interview areas
-These map directly to the OSM Circuit Model and the Research tab in the dashboard:
+These map directly to the OSM Circuit Model:
 
 | Area | Key questions to explore |
 |------|--------------------------|
@@ -76,7 +76,7 @@ Don't ask for approval to save at every step — just confirm at the end: "Ready
 
 ## Saving to research-notes.md
 
-Write findings to `.agents/research-notes.md` using this exact format so the dashboard can parse it:
+Write findings to `.agents/research-notes.md` using this exact format so downstream skills can parse it:
 
 ```markdown
 # Research Notes
@@ -129,4 +129,4 @@ Write findings to `.agents/research-notes.md` using this exact format so the das
 
 If the file already exists, read it first, merge your new findings, and rewrite the whole file. Don't lose existing notes.
 
-After saving, tell the user: "Your research is saved. Open the dashboard (Research tab) to view and edit it, or run `/product-marketing` to promote any key findings into your main context file."
+After saving, tell the user: "Your research is saved to `.agents/research-notes.md`. Run `/product-marketing` to promote any key findings into your main context file, or downstream skills will pick this up automatically."

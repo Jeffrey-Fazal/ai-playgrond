@@ -18,7 +18,7 @@ New accounts include a free trial balance for testing.
    - **Username**: Your registered email address
    - **Password**: Your API password (set during registration)
 
-These are the values you'll enter when running the extension installer.
+These are the values you'll set in your env vars below.
 
 ## 3. Understanding Credits
 
@@ -40,32 +40,26 @@ DataForSEO uses a credit-based system:
 | On-page crawl (per page) | $0.01-0.05 |
 | AI optimization (per call) | $0.01 |
 
-## 4. Manual MCP Configuration
+## 4. Configure env vars
 
-If the installer's auto-configuration fails, add this to `~/.claude/settings.json`:
+The DataForSEO MCP server is already declared in the plugin manifest at `.claude-plugin/.mcp.json` — you just need to set the credentials. Set the following in your shell environment or in `~/.claude/settings.json` under an `env` block:
 
 ```json
 {
-  "mcpServers": {
-    "dataforseo": {
-      "command": "npx",
-      "args": ["-y", "dataforseo-mcp-server"],
-      "env": {
-        "DATAFORSEO_USERNAME": "your-email@example.com",
-        "DATAFORSEO_PASSWORD": "your-api-password",
-        "ENABLED_MODULES": "SERP,KEYWORDS_DATA,ONPAGE,DATAFORSEO_LABS,BACKLINKS,DOMAIN_ANALYTICS,BUSINESS_DATA,CONTENT_ANALYSIS,AI_OPTIMIZATION",
-        "FIELD_CONFIG_PATH": "/home/youruser/.claude/skills/seo/dataforseo-field-config.json"
-      }
-    }
+  "env": {
+    "DATAFORSEO_USERNAME": "your-email@example.com",
+    "DATAFORSEO_PASSWORD": "your-api-password"
   }
 }
 ```
 
-Replace the username, password, and FIELD_CONFIG_PATH with your actual values.
+`ENABLED_MODULES` and `FIELD_CONFIG_PATH` are set by the plugin manifest with sensible defaults — you don't need to override them. To customise the enabled modules or point at a different field config, override those env vars in `settings.json`.
 
-## 5. Verify Installation
+Restart Claude Code.
 
-After installing, start Claude Code and run:
+## 5. Verify
+
+Start a new Claude Code session and run:
 
 ```
 /seo dataforseo serp test query

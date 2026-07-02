@@ -3,7 +3,7 @@ name: seo-ahrefs
 description: Ahrefs API analyst (extension). Reads referring domains, backlinks, organic keywords, and content explorer data via the official @ahrefs/mcp server. Pairs with seo-backlinks for multi-source confidence weighting.
 metadata:
   version: "2.0.0"
-compatibility: "Requires the official @ahrefs/mcp server (installed by extensions/ahrefs/install.sh)."
+compatibility: "Requires the official @ahrefs/mcp server (declared in `.claude-plugin/.mcp.json`; needs AHREFS_API_TOKEN)."
 ---
 
 # seo-ahrefs
@@ -12,14 +12,10 @@ Live Ahrefs data via the official `@ahrefs/mcp` server.
 
 ## Prerequisites
 
-- Run `extensions/ahrefs/install.sh` (Linux/macOS) or `install.ps1` (Windows) before using this skill.
-- An Ahrefs API token (https://ahrefs.com/api).
-- Node 18+ on `$PATH` for the MCP server.
+- An Ahrefs API token (https://ahrefs.com/api). Set `AHREFS_API_TOKEN` in your environment or in Claude Code settings.
+- Node 18+ on `$PATH` for the MCP server (npx runs `@ahrefs/mcp`).
 
-Before calling any Ahrefs tool, verify the MCP is connected by checking
-that any Ahrefs MCP tool is available in this session. If tools are
-not available, tell the user the extension is not installed and
-provide the install command above.
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json` and loads automatically when Claude Code starts with the plugin installed. Before calling any Ahrefs tool, verify the MCP is connected by checking that any Ahrefs MCP tool is available in this session. If tools are not available, tell the user `AHREFS_API_TOKEN` is not set — see `extensions/ahrefs/docs/AHREFS-SETUP.md`.
 
 ## Routing
 

@@ -4,20 +4,17 @@
 Lighthouse runner that produces a single aggregate report. No API
 quota, no credentials, no network egress beyond crawling the target.
 
-## Install
+## Prerequisites
+
+- Node 18+ on `$PATH`. No API key needed — the CLI is fetched via `npx` on first use.
+
+The `seo-unlighthouse` skill ships as part of the plugin — no separate install step.
+
+To pre-warm the npm cache (avoids a ~10s delay on first run):
 
 ```bash
-./extensions/unlighthouse/install.sh
-.\extensions\unlighthouse\install.ps1
+npx --yes unlighthouse-cli@^0.13 --help
 ```
-
-The installer:
-
-1. Verifies Python 3 + Node 18+.
-2. Pre-warms `unlighthouse-cli@^0.13` via `npx --yes`.
-3. Copies the `seo-unlighthouse` skill into `~/.claude/skills/`.
-
-No API keys, no settings.json mutation.
 
 ## Verify
 
@@ -40,6 +37,4 @@ on production traffic, prefer PSI / CrUX.
 
 ## Uninstall
 
-```bash
-./extensions/unlighthouse/uninstall.sh
-```
+Uninstall the plugin via `/plugin`. The npx-cached CLI can be removed with `npm cache clean --force`.

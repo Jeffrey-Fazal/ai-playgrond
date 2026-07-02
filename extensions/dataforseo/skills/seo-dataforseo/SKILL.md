@@ -9,7 +9,7 @@ description: >
   installed. Use when user says "dataforseo", "live SERP", "keyword volume",
   "backlink data", "competitor data", "AI visibility check", "LLM mentions",
   "image SERP", "google images", "image rankings", or "real search data".
-user-invokable: true
+user-invocable: true
 argument-hint: "[command] [query]"
 license: MIT
 compatibility: "Requires DataForSEO MCP server"
@@ -28,15 +28,14 @@ across 10 API modules with 79+ MCP tools.
 
 ## Prerequisites
 
-This skill requires the DataForSEO extension to be installed:
-```bash
-./extensions/dataforseo/install.sh
-```
+- A DataForSEO account (https://app.dataforseo.com/register). Set `DATAFORSEO_USERNAME` and `DATAFORSEO_PASSWORD` in your environment or Claude Code settings.
+- Node 18+ on `$PATH` for the MCP server (npx runs `dataforseo-mcp-server`).
+
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json` and loads automatically when Claude Code starts with the plugin installed.
 
 **Check availability:** Before using any DataForSEO tool, verify the MCP server
 is connected by checking if `serp_organic_live_advanced` or any DataForSEO tool
-is available. If tools are not available, inform the user the extension is not
-installed and provide install instructions.
+is available. If tools are not available, inform the user the DataForSEO credentials are not set — see `extensions/dataforseo/docs/DATAFORSEO-SETUP.md`.
 
 ## API Credit Awareness
 
@@ -387,7 +386,7 @@ When DataForSEO MCP tools are available, other claude-seo skills can leverage li
 
 ## Error Handling
 
-- **MCP server not connected**: Report that DataForSEO extension is not installed or MCP server is unreachable. Suggest running `./extensions/dataforseo/install.sh`
+- **MCP server not connected**: Report that DataForSEO MCP is unreachable. Suggest verifying `DATAFORSEO_USERNAME` / `DATAFORSEO_PASSWORD` are set — see `extensions/dataforseo/docs/DATAFORSEO-SETUP.md`
 - **API authentication failed**: Report invalid credentials. Suggest checking DataForSEO API login/password in MCP config
 - **Rate limit exceeded**: Report the limit hit and suggest waiting before retrying
 - **No results returned**: Report "no data found" for the query rather than guessing. Suggest broadening the query or checking location/language codes

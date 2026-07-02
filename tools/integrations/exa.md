@@ -137,8 +137,7 @@ All three can be requested in the same call:
 - seo-audit
 - ai-seo
 - content-strategy
-- competitor-profiling
-- competitor-alternatives
+- competitors
 - customer-research
 - cold-email
 - lead-magnets

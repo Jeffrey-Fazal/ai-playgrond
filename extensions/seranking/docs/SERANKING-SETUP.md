@@ -4,21 +4,26 @@ SE Ranking's API exposes traditional SEO data (SERP, backlinks,
 competitors) PLUS AI Share-of-Voice across 5 AI platforms — the
 single largest "AI citation" coverage of any vendor in 2026.
 
-## Install
-
-```bash
-./extensions/seranking/install.sh        # Linux / macOS
-.\extensions\seranking\install.ps1       # Windows
-```
-
-The installer prompts for an API key (hidden input), copies
-`SKILL.md` into `~/.claude/skills/seo-seranking/`, and writes
-`env.SERANKING_API_KEY` into `~/.claude/settings.json` with mode 0o600.
-
 ## Get an API key
 
-https://seranking.com/api — pricing is unit-based; the AI visibility
-endpoint costs ~5 units per query (1 per platform).
+https://seranking.com/api — pricing is unit-based; the AI visibility endpoint costs ~5 units per query (1 per platform).
+
+## Configure
+
+Set `SERANKING_API_KEY` in one of:
+
+- Your shell environment (`export SERANKING_API_KEY=...`), or
+- Your Claude Code settings (`~/.claude/settings.json`) under an `env` block:
+
+```json
+{
+  "env": {
+    "SERANKING_API_KEY": "your-key-here"
+  }
+}
+```
+
+Restart Claude Code.
 
 ## Verify
 
@@ -26,16 +31,12 @@ endpoint costs ~5 units per query (1 per platform).
 /seo seranking ai-visibility "Claude SEO"
 ```
 
-Expected output: percentages per platform (ChatGPT, Gemini, Perplexity,
-AI Overviews, AI Mode) with sample-size confidence notes.
+Expected output: percentages per platform (ChatGPT, Gemini, Perplexity, AI Overviews, AI Mode) with sample-size confidence notes.
 
 ## Rotate key
 
-Re-run the installer; it overwrites `env.SERANKING_API_KEY` atomically
-(tempfile + replace) without touching other settings.
+Update `SERANKING_API_KEY` and restart Claude Code.
 
 ## Uninstall
 
-```bash
-./extensions/seranking/uninstall.sh
-```
+Remove `SERANKING_API_KEY` from your env or `settings.json`.

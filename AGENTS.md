@@ -1,114 +1,87 @@
-# Creativus Marketing OS — Agent Guide
+# Creativus Marketing Skills — Agent Guide
 
-This file is for AI assistants (Claude, Cursor, Copilot, Gemini, Codex, and others) working in this project. Read this first, then read `CLAUDE.md` for full instructions.
-
----
-
-## What this project is
-
-A marketing operating system built on top of Claude Code. It stores marketing strategy, research, and campaign plans as plain text and JSON files. An optional local dashboard (`app.py`) visualises everything. Users interact primarily through conversation — describing what they need, and the AI fills in the files.
-
-**This is a lightweight system.** The codebase stays small. Campaign assets, images, and deliverables live in Google Drive or Canva — not here.
+This file is for AI assistants (Claude, Cursor, Copilot, Gemini, Codex, and others) working **inside this repo**. Read this first, then read `CLAUDE.md` for the full picture and `README.md` for public-facing context.
 
 ---
 
-## Key files to know
+## What this repo is
+
+A standalone **Claude Code marketplace + plugin** called `marketing-skills`, distributed by the `creativus-marketing-skills` marketplace. It ships:
+
+- **75 marketing skills** (`skills/<name>/SKILL.md`)
+- **18 SEO sub-agents** (`agents/seo-*.md`)
+- **~50 Python helpers** backing the SEO agents (`scripts/`)
+- **8 optional tool integrations** (`extensions/`) — 4 MCP servers + 4 API/CLI-based skills
+- A marketing tools registry (`tools/`) — CLIs, MCP catalogue, integration guides
+- Shared data + schema templates (`data/`, `schema/`)
+
+**This repo is plugin content only.** It has no dashboard, no `app.py`, no application runtime — a Claude Code plugin ships skills, agents, and MCP config; the runtime is Claude Code itself. Consumers install this plugin via `/plugin`.
+
+---
+
+## Key files
 
 | File / Path | What it is |
 |-------------|-----------|
-| `CLAUDE.md` | Full instructions — read this for the complete picture |
-| `.agents/product-marketing.md` | Core marketing context: product, audience, positioning, brand voice. **Read this before any marketing task.** |
-| `.agents/research-notes.md` | Market research notes from `/research` skill and the Research tab |
-| `.agents/campaigns/*.json` | Individual campaign records (OSM six-step model) |
-| `.agents/profiles/` | Multi-profile support — each profile is an independent `product-marketing.md` |
-| `skills/` | 71 skill files (`SKILL.md` in each folder) — each is a specialised AI behaviour |
-| `app.py` | Local dashboard server (run with `uv run app.py`) |
-| `dashboard.html` | Dashboard frontend — reads `.agents/` files via the local API |
+| `README.md` | Public overview + install instructions + skill map |
+| `CLAUDE.md` | Internal repo overview + working conventions |
+| `ATTRIBUTION.md` | Per-source provenance + licensing for every imported skill |
+| `.claude-plugin/marketplace.json` | Marketplace manifest (`creativus-marketing-skills`) |
+| `.claude-plugin/plugin.json` | Plugin manifest (`marketing-skills`) — declares skills, agents, MCPs |
+| `.claude-plugin/.mcp.json` | MCP server declarations for the 4 MCP extensions |
+| `skills/<name>/SKILL.md` | One folder per skill; frontmatter drives slash-command discovery |
+| `agents/seo-*.md` | 18 SEO sub-agents invoked by the `seo-*` skills |
+| `scripts/` | Python helpers (Google APIs, DataForSEO, screenshots, drift, etc.) |
+| `extensions/<name>/` | Optional integrations (MCP or API-based); see each folder's `docs/` |
+| `tools/` | Marketing tools registry — `REGISTRY.md`, `clis/`, `composio/`, `integrations/` |
+| `licenses/` | Upstream license files for imported content |
+| `requirements.txt` | Python deps for the SEO scripts/agents layer |
 
 ---
 
-## The workflow
+## Working in this repo
 
-When helping a user with marketing work, follow this order:
+Typical tasks:
 
-1. **Read `.agents/product-marketing.md` first** — it answers most questions about the product, audience, and goals. Don't ask the user things already in this file.
-2. Check `.agents/research-notes.md` for market context.
-3. Check `.agents/campaigns/` if the user mentions a specific campaign.
-4. Use skills by invoking `/skill-name` or by following the instructions in the relevant `SKILL.md`.
-
-If the files don't exist yet, guide the user through creating them:
-- Start with `/product-marketing` to fill in the context
-- Then `/research` for market intelligence
-- Then `/campaign` to plan campaigns
+1. **Adding or editing a skill.** Create or modify `skills/<name>/SKILL.md`. Follow the frontmatter shape used by neighbouring skills (`name`, `description`, `metadata.version`). The `description` is what Claude Code matches on to auto-invoke — keep it trigger-rich.
+2. **Adding or editing a SEO sub-agent.** Files live in `agents/`. They're referenced from the corresponding `seo-*` skill.
+3. **Importing a skill from another repo.** Copy into `skills/<name>/`, add an attribution footer to that `SKILL.md`, and update `ATTRIBUTION.md`. See `CLAUDE.md` for the exact rules.
+4. **Touching the SEO Python layer.** `scripts/` uses `uv` per global rules (`uv add`, `uv run`). Don't invoke bare `python` / `pip`.
+5. **Updating the plugin manifest.** Edit `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. Bump versions when shipping a change consumers should pick up.
+6. **Adding an MCP integration.** Add a server entry to `.claude-plugin/.mcp.json`. Do NOT ship a shell installer — Claude Code's plugin system loads MCP servers from the manifest directly.
 
 ---
 
-## Skills system
+## Skill categories (quick map)
 
-Skills are slash commands the user invokes. Each skill has a `SKILL.md` with its full instructions. The AI should read the relevant `SKILL.md` when a skill is invoked.
+Full stage-by-stage list is in `README.md#skill-map`. High level:
 
-**Core skills (start here):**
-- `/product-marketing` — builds `.agents/product-marketing.md` conversationally
-- `/research` — researches market/competitors, saves to `.agents/research-notes.md`
-- `/campaign` — plans campaigns using OSM steps, saves to `.agents/campaigns/<uuid>.json`
-
-**Content skills:** `/copywriting`, `/social`, `/emails`, `/video`, `/sms`, `/cold-email`
-
-**SEO skills:** `/seo-audit`, `/ai-seo`, `/seo-local`, `/seo-content-brief`, and 7 more `seo-*` variants
-
-**Strategy skills:** `/marketing-ideas`, `/content-strategy`, `/gtm-strategy`, `/pricing`, `/launch`
-
-**Conversion skills:** `/cro`, `/signup`, `/paywalls`, `/ab-testing`
-
-**Retention skills:** `/onboarding`, `/churn-prevention`, `/referrals`, `/lifecycle-marketing`
-
-Full skill list in `CLAUDE.md`.
+- **Foundation:** product-marketing, research, customer-research, competitors, marketing-psychology
+- **Strategy:** campaign, marketing-ideas, content-strategy, pricing, launch, gtm-strategy
+- **Acquisition (incl. SEO):** ads, ad-creative, aso, directory-submissions, free-tools, lead-magnets, co-marketing, webinar-planning, `seo-*` (19 skills)
+- **Execution:** voice-extractor, de-ai-ify, social-card-gen, case-study-builder, testimonial-collector, linkedin-*, newsletter-creation-curation, last30days, youtube-summarizer, data-storytelling
+- **Content:** copywriting, copy-editing, emails, cold-email, social, video, image, sms
+- **Conversion:** cro, signup, paywalls, popups, ab-testing
+- **Retention:** onboarding, churn-prevention, community-marketing, referrals, lifecycle-marketing
+- **Revenue Ops:** revops, sales-enablement, analytics, ab-testing
 
 ---
 
-## OSM framework (Open Source Marketing)
+## Attribution rules (critical)
 
-The system is built around the OSM Circuit Model and six campaign steps. When helping with strategy or campaigns, use this structure:
+Most skills in this repo were imported from other projects — see `ATTRIBUTION.md`. When importing anything new:
 
-**Circuit Model (strategy foundation):**
-Brand → Products & Services → Proposition → Problem → Market
-
-**Six Campaign Steps:**
-Outreach → Target → Capture → Nurture → Close → Continuity
-
-These map directly to the dashboard's Campaign tab and Research tab. The `/campaign` skill walks users through these steps conversationally.
-
----
-
-## MCP integrations available
-
-If active, these integrations extend what you can do:
-
-| Integration | What to use it for |
-|-------------|-------------------|
-| Google Drive | Store and retrieve campaign assets, briefs, reports |
-| Canva | Create and edit visual assets |
-| Gmail | Draft campaign emails |
-| Google Calendar | Schedule campaign milestones and reviews |
-| Facebook Ads | Create and manage ad campaigns |
-| Asana | Track campaign tasks and timelines |
-| n8n | Automate repetitive campaign workflows |
-| Xero / Stripe | Check budget and revenue context |
-
----
-
-## File format rules
-
-- **`.agents/product-marketing.md`** — Markdown with `## Section` headings and `**Field:**` values. The dashboard parses this format. Don't change the structure.
-- **`.agents/research-notes.md`** — Markdown with `## Circuit Interview` / `## Research Notes` sections. Use `### Subsection` for Circuit Interview, `**Field:**` for Research Notes fields.
-- **`.agents/campaigns/<uuid>.json`** — JSON matching the schema in `skills/campaign/SKILL.md`. Filename must match the `id` field.
+1. Add a row to the source's table in `ATTRIBUTION.md`.
+2. Note the upstream license. **No LICENSE = all rights reserved** and is *not* covered by this repo's MIT license. MIT/permissive upstreams must retain their license file (e.g. `licenses/claude-seo-LICENSE.txt`).
+3. Add a footer to the imported `SKILL.md` linking back to the source and `ATTRIBUTION.md`.
+4. If the upstream has no license or an incompatible one, flag it before copying — prefer rewriting in our own voice or contacting the author.
 
 ---
 
 ## What not to do
 
-- Don't store images, videos, or large assets in this repo — use Google Drive
-- Don't ask the user questions already answered in `.agents/product-marketing.md`
-- Don't modify `app.py` or `dashboard.html` unless the user is explicitly working on the dashboard
-- Don't add skills to `skills/` without also updating `STAGE_MAP`/`CHANNEL_MAP` in `app.py` and `STAGE_OF`/`CHANNEL_OF` in `dashboard.html`
-- Don't use `pip` or `python` directly — use `uv add` and `uv run` (see `CLAUDE.md` global rules)
+- Don't add runtime code (`app.py`, dashboards, web servers, state directories). This is a plugin content repo — behaviour lives inside skills and agents, not standalone processes.
+- Don't ship extension `install.sh` / `install.ps1` scripts. Plugins declare MCP servers via `.claude-plugin/.mcp.json`, not shell installers.
+- Don't import skills without updating `ATTRIBUTION.md`.
+- Don't use `pip` or bare `python` — use `uv add` / `uv run` (see global `CLAUDE.md`).
+- Don't change a skill's `name:` frontmatter without also renaming the folder and updating cross-references (marketplace listing, `ATTRIBUTION.md`, SEO agent references).

@@ -4,25 +4,22 @@ Full-site crawling, scraping, and site mapping powered by [Firecrawl](https://ww
 
 ## Prerequisites
 
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo) installed
 - Node.js 20+
-- Firecrawl API key ([sign up](https://www.firecrawl.dev/app/sign-up) -- free tier: 500 credits/month)
+- Firecrawl API key ([sign up](https://www.firecrawl.dev/app/sign-up) — free tier: 500 credits/month)
 
-## Installation
+## Install
 
-### macOS / Linux
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json`. Set `FIRECRAWL_API_KEY` in your shell or in `~/.claude/settings.json` under an `env` block:
 
-```bash
-./extensions/firecrawl/install.sh
+```json
+{
+  "env": {
+    "FIRECRAWL_API_KEY": "fc-your-key-here"
+  }
+}
 ```
 
-### Windows (PowerShell)
-
-```powershell
-.\extensions\firecrawl\install.ps1
-```
-
-The installer will prompt for your Firecrawl API key and configure the MCP server automatically.
+Restart Claude Code. Full setup: [FIRECRAWL-SETUP.md](docs/FIRECRAWL-SETUP.md).
 
 ## Commands
 
@@ -56,8 +53,9 @@ When installed, other Claude SEO skills automatically leverage Firecrawl:
 ## Troubleshooting
 
 **MCP not connecting?**
-- Check: `cat ~/.claude/settings.json | python3 -m json.tool | grep firecrawl`
-- Manual config: See [FIRECRAWL-SETUP.md](docs/FIRECRAWL-SETUP.md)
+- Verify `FIRECRAWL_API_KEY` is set in your env or `~/.claude/settings.json`
+- Restart Claude Code after setting the env var
+- See [FIRECRAWL-SETUP.md](docs/FIRECRAWL-SETUP.md) for details
 
 **Credits exhausted?**
 - Check usage: https://www.firecrawl.dev/app
@@ -70,13 +68,9 @@ When installed, other Claude SEO skills automatically leverage Firecrawl:
 
 ## Uninstall
 
-```bash
-./extensions/firecrawl/uninstall.sh      # macOS/Linux
-.\extensions\firecrawl\uninstall.ps1     # Windows
-```
+Remove `FIRECRAWL_API_KEY` from your env or `settings.json`, or uninstall the plugin via `/plugin`.
 
 ## Links
 
 - [Firecrawl Documentation](https://docs.firecrawl.dev/)
 - [Firecrawl MCP Server](https://www.npmjs.com/package/firecrawl-mcp)
-- [Claude SEO](https://github.com/AgriciDaniel/claude-seo)

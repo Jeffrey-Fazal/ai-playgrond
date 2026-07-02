@@ -1,6 +1,6 @@
 {
-  "name": "creativus-marketing-skills",
-  "description": "Marketing skills for AI agents — covering every funnel stage from strategy through acquisition, execution, content, conversion, retention, and revenue ops",
+  "name": "marketing-skills",
+  "description": "75 marketing skills covering every funnel stage — foundation, strategy, acquisition, execution, content, conversion, retention, and revenue ops. Includes a deep SEO subsystem (20 skills + 18 sub-agents + ~50 Python helpers) and 8 optional tool integrations (DataForSEO, Firecrawl, Ahrefs, and more).",
   "version": "1.0.0",
   "author": {
     "name": "Creativus Design",
@@ -9,5 +9,6 @@
   "homepage": "https://github.com/creativus-design/marketing-skills",
   "repository": "https://github.com/creativus-design/marketing-skills",
   "license": "MIT",
-  "skills": "./skills"
+  "skills": "./skills",
+  "agents": "./agents"
 }

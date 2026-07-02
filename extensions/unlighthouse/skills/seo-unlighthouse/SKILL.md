@@ -3,7 +3,7 @@ name: seo-unlighthouse
 description: Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. Free-tier alternative to running PageSpeed against every URL on a site — no API quota burn, runs locally.
 metadata:
   version: "2.0.0"
-compatibility: "Requires Node 18+ and the unlighthouse-cli npm package. Run extensions/unlighthouse/install.sh to pre-warm."
+compatibility: "Requires Node 18+ and the unlighthouse-cli npm package (pulled via npx on first use)."
 ---
 
 # seo-unlighthouse
@@ -17,8 +17,7 @@ and aggregate the results. Useful when:
 
 ## Prerequisites
 
-- Run `extensions/unlighthouse/install.sh` (no API key needed).
-- Node 18+ on `$PATH`.
+- Node 18+ on `$PATH`. No API key needed — the CLI is fetched via `npx` on first use.
 
 ## Routing
 

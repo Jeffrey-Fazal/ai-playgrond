@@ -6,25 +6,27 @@ banana Creative Director pipeline.
 
 ## Prerequisites
 
-> This extension wraps [Claude Banana](https://github.com/AgriciDaniel/banana-claude)
-> for SEO-specific use cases. Install the standalone skill for general-purpose image generation.
+> This extension wraps [Claude Banana](https://github.com/AgriciDaniel/banana-claude) for SEO-specific use cases.
 
-- **Claude SEO** installed (`~/.claude/skills/seo/`)
 - **Node.js 18+** with npx
 - **Google AI API key** (free at [aistudio.google.com/apikey](https://aistudio.google.com/apikey))
 - **ImageMagick** (optional, for post-processing)
 
-## Installation
+## Install
 
-```bash
-./extensions/banana/install.sh
+The MCP server is declared in the plugin manifest at `.claude-plugin/.mcp.json` — the tools become available once you set `GOOGLE_AI_API_KEY` and Claude Code restarts.
+
+Set the env var in your shell or in `~/.claude/settings.json` under an `env` block:
+
+```json
+{
+  "env": {
+    "GOOGLE_AI_API_KEY": "your-key-here"
+  }
+}
 ```
 
-The installer will:
-1. Verify Claude SEO is installed
-2. Prompt for your Google AI API key (if nanobanana-mcp not already configured)
-3. Install the `seo-image-gen` skill and agent
-4. Configure the MCP server in `~/.claude/settings.json`
+Full setup: [docs/BANANA-SETUP.md](docs/BANANA-SETUP.md).
 
 ## Commands
 
@@ -80,14 +82,9 @@ During `/seo audit`, the extension optionally spawns an image analysis agent tha
 
 The agent never auto-generates images. It produces a plan for your review.
 
-## Uninstallation
+## Uninstall
 
-```bash
-./extensions/banana/uninstall.sh
-```
-
-This removes the skill and agent. If you also use [Claude Banana](https://github.com/AgriciDaniel/banana-claude),
-the MCP server config is preserved.
+Remove `GOOGLE_AI_API_KEY` from your env or `settings.json`, or uninstall the plugin via `/plugin`.
 
 ## Troubleshooting
 

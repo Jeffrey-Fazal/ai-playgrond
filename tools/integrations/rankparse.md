@@ -251,7 +251,6 @@ RankParse ships a hosted MCP server exposing all endpoints as tools — connect 
 - seo-audit
 - content-strategy
 - competitors
-- competitor-profiling
 - ai-seo
 - site-architecture
 - schema
